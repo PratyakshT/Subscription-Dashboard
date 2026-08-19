@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Tracker & Renewal Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>Subscription Tracker</h1>
+            <p>Monitor your SaaS applications and control your cash flow.</p>
+        </header>
+
+        <!-- Metrics Row -->
+        <section class="metrics-row">
+            <div class="metric-card">
+                <h3>Total Monthly Burn</h3>
+                <div class="metric-value" id="monthly-burn">$0.00</div>
+            </div>
+            <div class="metric-card alert-card">
+                <h3>Upcoming Renewals (7 Days)</h3>
+                <div class="metric-value" id="upcoming-renewals">0</div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            
+            <!-- Entry Form Sidebar -->
+            <aside class="sidebar">
+                <div class="glass-panel form-panel">
+                    <h2>Add Subscription</h2>
+                    <form id="subscription-form">
+                        <div class="form-group">
+                            <label for="service-name">Service Name</label>
+                            <input type="text" id="service-name" required placeholder="e.g. Netflix, AWS">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cost">Cost</label>
+                            <div class="currency-input">
+                                <span>$</span>
+                                <input type="number" id="cost" step="0.01" required placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="billing-cycle">Billing Cycle</label>
+                            <select id="billing-cycle" required>
+                                <option value="Monthly">Monthly</option>
+                                <option value="Yearly">Yearly</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="renewal-date">Next Renewal Date</label>
+                            <input type="date" id="renewal-date" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Add Subscription</button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Subscription Grid -->
+            <main class="main-content">
+                <div class="glass-panel grid-panel">
+                    <h2>Active Subscriptions</h2>
+                    <div class="table-container">
+                        <table id="subscriptions-table">
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Cycle</th>
+                                    <th>Monthly Rate</th>
+                                    <th>Next Renewal</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subscriptions-body">
+                                <!-- Dynamic rows go here -->
+                                <tr>
+                                    <td colspan="6" class="empty-state">No subscriptions added yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
